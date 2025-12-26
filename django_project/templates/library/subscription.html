@@ -1,0 +1,55 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Subscription - Online Library{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">📚 Library Subscription</h2>
+
+        {% if has_subscription and subscription.is_active and not subscription.is_expired %}
+          <div class="alert alert-success">
+            <h5>Active Subscription</h5>
+            <p>Your subscription is active until <strong>{{ subscription.end_date|date:"F j, Y" }}</strong>.</p>
+            <p>You can borrow books anytime during this period.</p>
+          </div>
+          <div class="text-center">
+            <a href="{% url 'library:book_list' %}" class="btn btn-primary">Browse Books</a>
+          </div>
+        {% elif has_subscription and subscription.is_expired %}
+          <div class="alert alert-warning">
+            <h5>Subscription Expired</h5>
+            <p>Your subscription expired on <strong>{{ subscription.end_date|date:"F j, Y" }}</strong>.</p>
+            <p>Renew your subscription to continue borrowing books.</p>
+          </div>
+          <form method="post">
+            {% csrf_token %}
+            <div class="text-center">
+              <button type="submit" class="btn btn-success btn-lg">Renew Subscription ($9.99/month)</button>
+            </div>
+          </form>
+        {% else %}
+          <div class="hero-section mb-4">
+            <h3>Unlock Unlimited Borrowing!</h3>
+            <p>Get access to our entire collection of books with a monthly subscription.</p>
+            <ul class="list-unstyled">
+              <li>✅ Borrow unlimited books</li>
+              <li>✅ Keep books for up to 30 days</li>
+              <li>✅ No late fees</li>
+              <li>✅ Access to exclusive content</li>
+            </ul>
+          </div>
+          <form method="post">
+            {% csrf_token %}
+            <div class="text-center">
+              <button type="submit" class="btn btn-success btn-lg">Get Subscription ($9.99/month)</button>
+            </div>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

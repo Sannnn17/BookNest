@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}bookNest{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+      body {
+        background: #f8fafc;
+        min-height: 100vh;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: #334155;
+        line-height: 1.6;
+      }
+      .navbar {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-bottom: none;
+      }
+      .navbar-brand {
+        font-weight: 700;
+        color: #ffffff !important;
+        font-size: 1.25rem;
+      }
+      .navbar-nav .nav-link {
+        color: #e0f2fe !important;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        margin: 0 2px;
+      }
+      .navbar-nav .nav-link:hover {
+        color: #ffffff !important;
+        background-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
+      }
+      .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+      }
+      .card:hover {
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        transform: translateY(-2px);
+      }
+      .btn-primary {
+        background: #1f2937;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        color: white;
+      }
+      .btn-primary:hover {
+        background: #111827;
+        transform: none;
+      }
+      .btn-success {
+        background: #059669;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        color: white;
+      }
+      .btn-success:hover {
+        background: #047857;
+        transform: none;
+      }
+      .btn-danger {
+        background: #dc2626;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        color: white;
+      }
+      .btn-danger:hover {
+        background: #b91c1c;
+        transform: none;
+      }
+      .btn-outline-primary {
+        border: 1px solid #1f2937;
+        color: #1f2937;
+        background: transparent;
+        border-radius: 6px;
+        padding: 8px 16px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+      }
+      .btn-outline-primary:hover {
+        background: #1f2937;
+        color: white;
+        transform: none;
+      }
+      .btn-outline-secondary {
+        border: 1px solid #6b7280;
+        color: #6b7280;
+        background: transparent;
+        border-radius: 6px;
+        padding: 8px 16px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+      }
+      .btn-outline-secondary:hover {
+        background: #6b7280;
+        color: white;
+        transform: none;
+      }
+      .alert {
+        border-radius: 6px;
+        border: none;
+        font-weight: 500;
+      }
+      .alert-success {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .alert-danger {
+        background: #fef2f2;
+        color: #991b1b;
+      }
+      .alert-warning {
+        background: #fefce8;
+        color: #92400e;
+      }
+      .alert-info {
+        background: #eff6ff;
+        color: #1e40af;
+      }
+      .form-control {
+        border-radius: 6px;
+        border: 1px solid #d1d5db;
+        padding: 10px 12px;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        background: #ffffff;
+      }
+      .form-control:focus {
+        border-color: #1f2937;
+        box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.1);
+        background: #ffffff;
+      }
+      .form-label {
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        color: #111827;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      h3 {
+        font-size: 1.5rem;
+      }
+      .hero-section {
+        background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+        border-radius: 8px;
+        padding: 3rem 2rem;
+        margin-bottom: 2rem;
+        text-align: center;
+        color: #1f2937;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+      .hero-section h1 {
+        color: #1f2937;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+      .hero-section p {
+        color: #6b7280;
+        font-size: 1.1rem;
+        font-weight: 400;
+      }
+      .badge {
+        font-weight: 500;
+        border-radius: 4px;
+        padding: 4px 8px;
+        font-size: 0.75rem;
+      }
+      .badge.bg-secondary {
+        background: #6b7280 !important;
+        color: white;
+      }
+      .badge.bg-info {
+        background: #3b82f6 !important;
+        color: white;
+      }
+      .badge.bg-success {
+        background: #10b981 !important;
+        color: white;
+      }
+      .badge.bg-danger {
+        background: #ef4444 !important;
+        color: white;
+      }
+      .badge.bg-warning {
+        background: #f59e0b !important;
+        color: white;
+      }
+      .badge.bg-primary {
+        background: #1f2937 !important;
+        color: white;
+      }
+      .text-muted {
+        color: #6b7280 !important;
+      }
+      .subscription-badge {
+        background: linear-gradient(45deg, #f59e0b, #d97706);
+        color: #92400e;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .container {
+        max-width: 1200px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container">
+        <a class="navbar-brand" href="/">
+          <i class="bi bi-book-half me-2"></i>bookNest
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link px-3" href="/"><i class="bi bi-house-door me-1"></i>Books</a>
+            </li>
+            {% if user.is_authenticated %}
+              <li class="nav-item">
+                <a class="nav-link px-3" href="{% url 'library:add_book' %}"><i class="bi bi-plus-circle me-1"></i>Add Book</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link px-3" href="{% url 'library:my_borrowed' %}"><i class="bi bi-journal-check me-1"></i>My Borrowed</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link px-3" href="{% url 'library:my_wishlist' %}"><i class="bi bi-heart me-1"></i>My Wishlist</a>
+              </li>
+              <li class="nav-item ms-2">
+                <a class="nav-link px-3 text-primary fw-semibold" href="{% url 'logout' %}">
+                  <i class="bi bi-person-circle me-1"></i>{{ user.username }}
+                </a>
+              </li>
+            {% else %}
+              <li class="nav-item">
+                <a class="nav-link px-3" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link px-3 btn btn-primary text-white ms-2" href="{% url 'library:register' %}"><i class="bi bi-person-plus me-1"></i>Register</a>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main class="container my-5">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="bg-dark text-center text-light py-4 mt-5">
+      <div class="container">
+        <p class="mb-0">&copy; 2025 bookNest. All rights reserved. | Built with <i class="bi bi-heart-fill text-danger"></i> using Django & Bootstrap</p>
+      </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

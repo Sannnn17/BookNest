@@ -1,0 +1,100 @@
+{% extends 'library/base.html' %}
+
+{% block title %}{{ book.title }} - bookNest{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h1 class="card-title text-center mb-4">{{ book.title }}</h1>
+
+        <div class="row">
+          <div class="col-md-8">
+            {% if book.authors.all %}
+              <p><strong>Authors:</strong>
+                {% for a in book.authors.all %}
+                  <span class="badge bg-info me-1">{{ a.name }}</span>
+                {% endfor %}
+              </p>
+            {% endif %}
+
+            {% if book.category %}
+              <p><strong>Category:</strong> <span class="badge bg-secondary">{{ book.category.name }}</span></p>
+            {% endif %}
+
+            <p><strong>📚 Copies Available:</strong> {{ book.copies }}</p>
+
+            {% if book.description %}
+              <div class="mt-4">
+                <h4>Description</h4>
+                <p class="text-muted">{{ book.description }}</p>
+              </div>
+            {% endif %}
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="p-3 bg-light rounded">
+              <h5>Book Status</h5>
+              {% if book.copies > 0 %}
+                <span class="badge bg-success fs-6">Available</span>
+              {% else %}
+                <span class="badge bg-danger fs-6">Unavailable</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+          {% if user.is_authenticated %}
+            {% if borrowed %}
+              <form action="{% url 'library:return_book' book.pk %}" method="post" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger me-2">Return Book</button>
+              </form>
+              <div class="alert alert-info mt-3">
+                <strong>You have borrowed this book.</strong> Please return it when you're done.
+              </div>
+            {% else %}
+              {% if book.copies > 0 %}
+                <form action="{% url 'library:borrow_book' book.pk %}" method="post" class="d-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-success me-2">Borrow Book</button>
+                </form>
+              {% endif %}
+              {% if in_wishlist %}
+                <form action="{% url 'library:remove_from_wishlist' book.pk %}" method="post" class="d-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-outline-danger">Remove from Wishlist</button>
+                </form>
+              {% else %}
+                <form action="{% url 'library:add_to_wishlist' book.pk %}" method="post" class="d-inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-outline-secondary">Add to Wishlist</button>
+                </form>
+              {% endif %}
+              {% if book.copies == 0 %}
+                <div class="alert alert-danger mt-3">
+                  <strong>This book is currently unavailable.</strong> All copies are borrowed.
+                </div>
+              {% endif %}
+            {% endif %}
+          {% else %}
+            <div class="alert alert-primary">
+              <strong>Want to borrow this book?</strong>
+              <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-primary me-2">Login</a>
+              <span>or</span>
+              <a href="{% url 'library:register' %}" class="btn btn-outline-primary ms-2">Register</a>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="{% url 'library:book_list' %}" class="btn btn-outline-secondary">← Back to Books</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

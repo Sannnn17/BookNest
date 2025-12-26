@@ -1,0 +1,71 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Add Book - bookNest{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">➕ Add New Book</h2>
+        <form method="post">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label for="{{ form.title.id_for_label }}" class="form-label">Title</label>
+            {{ form.title }}
+            {% if form.title.errors %}
+              <div class="text-danger">{{ form.title.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Authors</label>
+            <div class="row">
+              <div class="col-md-6">
+                <p><strong>Select existing authors:</strong></p>
+                {{ form.authors }}
+              </div>
+              <div class="col-md-6">
+                <p><strong>Or add new authors:</strong></p>
+                {{ form.new_authors }}
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="{{ form.category.id_for_label }}" class="form-label">Category</label>
+            {{ form.category }}
+            <p class="mt-2 mb-1"><strong>Or enter a new category:</strong></p>
+            {{ form.new_category }}
+            {% if form.category.errors or form.new_category.errors %}
+              <div class="text-danger">{{ form.category.errors }}{{ form.new_category.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label for="{{ form.description.id_for_label }}" class="form-label">Description</label>
+            {{ form.description }}
+            {% if form.description.errors %}
+              <div class="text-danger">{{ form.description.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label for="{{ form.copies.id_for_label }}" class="form-label">Number of Copies</label>
+            {{ form.copies }}
+            {% if form.copies.errors %}
+              <div class="text-danger">{{ form.copies.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <a href="{% url 'library:book_list' %}" class="btn btn-outline-secondary me-md-2">Cancel</a>
+            <button type="submit" class="btn btn-primary">Add Book</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'library/base.html' %}
+
+{% block title %}My Wishlist - bookNest{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2 class="text-center mb-4">My Wishlist</h2>
+
+  {% if wishlist_items %}
+    <div class="row">
+      {% for item in wishlist_items %}
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">
+                <a href="{% url 'library:book_detail' item.book.pk %}" class="text-decoration-none">{{ item.book.title }}</a>
+              </h5>
+              <div class="card-text">
+                {% if item.book.authors.all %}
+                  <strong>Authors:</strong>
+                  {% for author in item.book.authors.all %}
+                    {{ author.name }}{% if not forloop.last %}, {% endif %}
+                  {% endfor %}<br>
+                {% endif %}
+                {% if item.book.category %}
+                  <strong>Category:</strong> <span class="badge bg-secondary">{{ item.book.category.name }}</span><br>
+                {% endif %}
+                <strong>Copies Available:</strong> {{ item.book.copies }}
+              </div>
+              <div class="mt-auto">
+                <a href="{% url 'library:book_detail' item.book.pk %}" class="btn btn-outline-primary btn-sm me-2">View Details</a>
+                <a href="{% url 'library:remove_from_wishlist' item.book.pk %}" class="btn btn-outline-danger btn-sm">Remove</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center">
+      <div class="alert alert-info">
+        <h4>Your wishlist is empty.</h4>
+        <p><a href="{% url 'library:book_list' %}" class="btn btn-primary">Browse available books</a></p>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="text-center mt-4">
+    <a href="{% url 'library:book_list' %}" class="btn btn-outline-secondary">← Back to Books</a>
+  </div>
+</div>
+{% endblock %}

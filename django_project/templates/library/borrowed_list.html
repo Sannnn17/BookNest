@@ -1,0 +1,45 @@
+{% extends 'library/base.html' %}
+
+{% block title %}My Borrowed Books - bookNest{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2 class="text-center mb-4">My Borrowed Books</h2>
+
+  {% if records %}
+    <div class="row">
+      {% for record in records %}
+        <div class="col-md-6 mb-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">
+                <a href="{% url 'library:book_detail' record.book.pk %}" class="text-decoration-none">{{ record.book.title }}</a>
+              </h5>
+              <div class="card-text">
+                <p><strong>Borrowed:</strong> {{ record.borrowed_date|date:"M d, Y" }}</p>
+                {% if record.returned_date %}
+                  <p><strong>Returned:</strong> {{ record.returned_date|date:"M d, Y" }}</p>
+                  <span class="badge bg-success">✓ Returned</span>
+                {% else %}
+                  <p><strong>Status:</strong> <span class="badge bg-warning text-dark">Currently Borrowed</span></p>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center">
+      <div class="alert alert-info">
+        <h4>You haven't borrowed any books yet.</h4>
+        <p><a href="{% url 'library:book_list' %}" class="btn btn-primary">Browse available books</a></p>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="text-center mt-4">
+    <a href="{% url 'library:book_list' %}" class="btn btn-outline-secondary">← Back to Books</a>
+  </div>
+</div>
+{% endblock %}
